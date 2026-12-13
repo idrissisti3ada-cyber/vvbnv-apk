@@ -1,0 +1,27 @@
+<Window x:Class="MyCodeHub.Windows.AccessGateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MyCode Hub — Access Key Required"
+        Width="440" Height="320"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#0F172A">
+    <Border Padding="28" Background="#1E293B" CornerRadius="12" Margin="16" BorderBrush="#334155" BorderThickness="1">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="MyCode Hub" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+            <TextBlock Text="Enter a valid single-use key (MCH-...) or Admin key to unlock the encrypted vault."
+                       TextWrapping="Wrap" Margin="0,6,0,18" FontSize="12.5" Foreground="#94A3B8"/>
+
+            <TextBox x:Name="KeyInput"
+                     Height="40" Padding="10,8" FontFamily="Consolas" FontSize="14"
+                     Background="#0F172A" Foreground="#F8FAFC" BorderBrush="#475569"
+                     CaretBrush="#F8FAFC"/>
+
+            <TextBlock x:Name="ErrorText" Margin="0,8,0,0" FontSize="12" Foreground="#F87171" Visibility="Collapsed"/>
+
+            <Button Content="Unlock Vault" Height="40" Margin="0,16,0,0"
+                    Background="#2563EB" Foreground="White" FontWeight="SemiBold"
+                    BorderThickness="0" Click="OnUnlockClicked"/>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,8 @@
+{
+  "name": "MyCode Hub",
+  "description": "High-performance Windows 10/11 code extraction, WebView2 multi-profile automation, DXGI OCR, and TeamCode workbench with C#/.NET 8 WPF native source.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

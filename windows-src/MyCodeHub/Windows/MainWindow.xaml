@@ -1,0 +1,145 @@
+<Window x:Class="MyCodeHub.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MyCode Hub"
+        Width="1040" Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Global Top Bar -->
+        <Border Grid.Row="0" Background="#1E293B" BorderBrush="#334155" BorderThickness="0,0,0,1" Padding="20,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="MyCode Hub" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                    <TextBlock x:Name="SessionBanner" Margin="16,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#94A3B8"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Guide • دليل" Padding="14,7" Margin="0,0,8,0" Background="#334155" Foreground="#F8FAFC" BorderThickness="0" Click="OnOpenGuide"/>
+                    <Button Content="Lock App" Padding="14,7" Background="#DC2626" Foreground="White" BorderThickness="0" Click="OnLockApp"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main TabControl -->
+        <TabControl x:Name="MainTabs" Grid.Row="1" Background="#0F172A" BorderThickness="0" Foreground="#F8FAFC" Padding="16">
+            <TabItem Header="Cases">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Core Case Mode" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <RadioButton x:Name="RbS2g" Content="Shop2Game (15-16 digits)" Foreground="#E2E8F0" Margin="0,0,16,0" Checked="OnCaseModeChanged"/>
+                            <RadioButton x:Name="RbFf" Content="Garena FF (12-char)" Foreground="#E2E8F0" Margin="0,0,16,0" Checked="OnCaseModeChanged"/>
+                            <RadioButton x:Name="RbBoth" Content="Both (Dual Mode)" Foreground="#E2E8F0" IsChecked="True" Checked="OnCaseModeChanged"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Speed Preset" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,8"/>
+                        <ComboBox x:Name="SpeedCombo" Width="300" HorizontalAlignment="Left" Margin="0,0,0,16" SelectionChanged="OnSpeedChanged">
+                            <ComboBoxItem Content="Normal (80ms confirm, 650ms OCR)"/>
+                            <ComboBoxItem Content="Fast (40ms confirm, 250ms OCR)"/>
+                            <ComboBoxItem Content="Ultra Fast (20ms)"/>
+                            <ComboBoxItem Content="Extreme Ultra Fast (0ms + DXGI diff + 4ms retry)" IsSelected="True"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Watchers &amp; Distribution" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,8"/>
+                        <WrapPanel Margin="0,0,0,12">
+                            <CheckBox x:Name="ChkWhatsApp" Content="WhatsApp UIA" Foreground="#E2E8F0" Margin="0,0,16,8" Checked="OnWatchersChanged" Unchecked="OnWatchersChanged"/>
+                            <CheckBox x:Name="ChkInstagram" Content="Instagram UIA" Foreground="#E2E8F0" Margin="0,0,16,8" Checked="OnWatchersChanged" Unchecked="OnWatchersChanged"/>
+                            <CheckBox x:Name="ChkContinuousOcr" Content="Continuous DXGI OCR" Foreground="#E2E8F0" Margin="0,0,16,8" Checked="OnWatchersChanged" Unchecked="OnWatchersChanged"/>
+                            <CheckBox x:Name="ChkNoRepeat" Content="All Pages • No Repeat" Foreground="#E2E8F0" Margin="0,0,16,8" Checked="OnWatchersChanged" Unchecked="OnWatchersChanged"/>
+                        </WrapPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,16">
+                            <Button Content="Select Watch Area (ROI)" Padding="14,8" Margin="0,0,8,0" Background="#2563EB" Foreground="White" BorderThickness="0" Click="OnSelectMainRoi"/>
+                            <Button Content="Reset Full Screen" Padding="14,8" Margin="0,0,8,0" Background="#334155" Foreground="White" BorderThickness="0" Click="OnResetMainRoi"/>
+                            <Button Content="Instant OCR Scan" Padding="14,8" Margin="0,0,8,0" Background="#059669" Foreground="White" BorderThickness="0" Click="OnInstantOcr"/>
+                            <Button Content="Reset No-Repeat History" Padding="14,8" Background="#475569" Foreground="White" BorderThickness="0" Click="OnResetNoRepeat"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="teamcode">
+                <StackPanel Margin="12">
+                    <TextBlock Text="Independent 7-Digit TeamCode Engine" FontSize="16" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,10"/>
+                    <WrapPanel Margin="0,0,0,14">
+                        <CheckBox x:Name="ChkTcWaitText" Content="Wait Text / Clipboard" Foreground="#E2E8F0" Margin="0,0,18,0" Checked="OnTcToggleChanged" Unchecked="OnTcToggleChanged"/>
+                        <CheckBox x:Name="ChkTcOcr" Content="Continuous TC OCR" Foreground="#E2E8F0" Checked="OnTcToggleChanged" Unchecked="OnTcToggleChanged"/>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Click #1 (X,Y):" VerticalAlignment="Center" Foreground="#CBD5E1" Width="110"/>
+                        <TextBox x:Name="TcX1" Width="70" Margin="0,0,6,0" Background="#1E293B" Foreground="White"/>
+                        <TextBox x:Name="TcY1" Width="70" Margin="0,0,10,0" Background="#1E293B" Foreground="White"/>
+                        <Button Content="Save Coords" Padding="12,6" Margin="0,0,8,0" Background="#7C3AED" Foreground="White" BorderThickness="0" Click="OnSaveTcCoords"/>
+                        <Button Content="Test Saved Taps Now" Padding="12,6" Background="#2563EB" Foreground="White" BorderThickness="0" Click="OnTestTcTaps"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Click #2 (X,Y):" VerticalAlignment="Center" Foreground="#CBD5E1" Width="110"/>
+                        <TextBox x:Name="TcX2" Width="70" Margin="0,0,6,0" Background="#1E293B" Foreground="White"/>
+                        <TextBox x:Name="TcY2" Width="70" Margin="0,0,10,0" Background="#1E293B" Foreground="White"/>
+                        <TextBlock Text="Delay (ms):" VerticalAlignment="Center" Foreground="#CBD5E1" Margin="10,0,6,0"/>
+                        <ComboBox x:Name="TcDelayCombo" Width="90" SelectionChanged="OnTcDelayChanged">
+                            <ComboBoxItem Content="0" IsSelected="True"/>
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="5"/>
+                            <ComboBoxItem Content="10"/>
+                            <ComboBoxItem Content="20"/>
+                            <ComboBoxItem Content="60"/>
+                            <ComboBoxItem Content="120"/>
+                            <ComboBoxItem Content="250"/>
+                            <ComboBoxItem Content="500"/>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Browsers">
+                <StackPanel Margin="12">
+                    <TextBlock Text="Multi-Profile Isolated WebView2 Browsers (Account 1..8)" FontSize="16" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="Float Account 1 (s2g)" Padding="12,8" Margin="0,0,8,0" Background="#2563EB" Foreground="White" BorderThickness="0" Click="OnFloatP1S2g"/>
+                        <Button Content="Float Account 2 (reward.ff)" Padding="12,8" Margin="0,0,8,0" Background="#EA580C" Foreground="White" BorderThickness="0" Click="OnFloatP2Ff"/>
+                        <Button Content="Add Profile" Padding="12,8" Margin="0,0,8,0" Background="#334155" Foreground="White" BorderThickness="0" Click="OnAddProfile"/>
+                        <Button Content="Close All Floating" Padding="12,8" Background="#DC2626" Foreground="White" BorderThickness="0" Click="OnCloseAllBrowsers"/>
+                    </StackPanel>
+                    <ListBox x:Name="OpenTabsList" Height="220" Background="#1E293B" Foreground="#F8FAFC" BorderBrush="#334155"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Settings">
+                <StackPanel Margin="12">
+                    <CheckBox x:Name="ChkSound" Content="Sound feedback on copy/confirm" Foreground="#E2E8F0" Margin="0,0,0,10" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                    <CheckBox x:Name="ChkAutoPaste" Content="Auto-paste &amp; confirm on redeem pages" Foreground="#E2E8F0" Margin="0,0,0,10" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                    <CheckBox x:Name="ChkStartup" Content="Launch on Windows Startup" Foreground="#E2E8F0" Margin="0,0,0,18" Checked="OnSettingsChanged" Unchecked="OnSettingsChanged"/>
+                    <Button Content="Lock App Now" Width="160" HorizontalAlignment="Left" Padding="14,8" Background="#DC2626" Foreground="White" BorderThickness="0" Click="OnLockApp"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem x:Name="AdminTab" Header="Admin" Visibility="Collapsed">
+                <StackPanel Margin="12">
+                    <TextBlock Text="Admin Control Center — Single-Use &amp; Timed Key Generator" FontSize="16" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox x:Name="AdminKeyLabelBox" Width="180" Margin="0,0,8,0" Background="#1E293B" Foreground="White" ToolTip="User label"/>
+                        <ComboBox x:Name="AdminDurationCombo" Width="140" Margin="0,0,8,0">
+                            <ComboBoxItem Content="15 Min" Tag="900"/>
+                            <ComboBoxItem Content="1 Hour" Tag="3600" IsSelected="True"/>
+                            <ComboBoxItem Content="6 Hours" Tag="21600"/>
+                            <ComboBoxItem Content="24 Hours" Tag="86400"/>
+                            <ComboBoxItem Content="3 Days" Tag="259200"/>
+                            <ComboBoxItem Content="7 Days" Tag="604800"/>
+                            <ComboBoxItem Content="30 Days" Tag="2592000"/>
+                            <ComboBoxItem Content="Unlimited" Tag="0"/>
+                        </ComboBox>
+                        <Button Content="Generate &amp; Copy Key" Padding="14,8" Margin="0,0,8,0" Background="#2563EB" Foreground="White" BorderThickness="0" Click="OnGenerateKey"/>
+                        <Button Content="Wipe Encrypted Vault &amp; Exit" Padding="14,8" Background="#DC2626" Foreground="White" BorderThickness="0" Click="OnWipeVaultExit"/>
+                    </StackPanel>
+                    <ListBox x:Name="AdminKeysList" Height="320" Background="#1E293B" Foreground="#F8FAFC" FontFamily="Consolas"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
